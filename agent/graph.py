@@ -99,7 +99,7 @@ def make_llm():
             raise RuntimeError("Gemini için GOOGLE_API_KEY ortam değişkenini tanımlayın.")
         from langchain_google_genai import ChatGoogleGenerativeAI
 
-        return ChatGoogleGenerativeAI(model=os.environ.get("LLM_MODEL", "gemini-2.0-flash"), temperature=0)
+        return ChatGoogleGenerativeAI(model=os.environ.get("LLM_MODEL", "gemini-3.8-flash"), temperature=0)
 
     from langchain_ollama import ChatOllama
 

@@ -30,7 +30,7 @@ LLM için [Ollama](https://ollama.com) kurup modeli çekin: `ollama pull llama3.
 |---|---|---|
 | `LLM_PROVIDER` | `ollama` | `ollama` veya `gemini` |
 | `GOOGLE_API_KEY` | - | Gemini için API anahtarı (yalnızca ortam değişkeni; dosyaya/koda YAZMAYIN) |
-| `LLM_MODEL` | `llama3.2` / `gemini-2.0-flash` | Model adı |
+| `LLM_MODEL` | `llama3.2` / `gemini-3.8-flash` | Model adı |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama adresi |
 | `BANK_DB_PATH` | `data/bank.db` | SQLite dosyası |
 | `AUDIT_LOG_PATH` | `audit/audit_events.jsonl` | Denetim kaydı |
