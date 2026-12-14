@@ -43,3 +43,4 @@ Tüm Python komutları proje kökünden `-m` ile çalıştırılır (paketler `d
 
 Klasör henüz git deposu değil; commit/push yalnızca kullanıcı isterse. `.venv`, `data/bank.db`, `audit/audit_events.jsonl` ve `.claude/settings.local.json` `.gitignore`'da.
 
+

@@ -93,7 +93,14 @@ class AgentState(TypedDict):
 # Model ve araç çağırıcılar
 # --------------------------------------------------------------------------- #
 def make_llm():
-    """Varsayılan: Ollama üzerinden Llama 3.2. Env ile değiştirilebilir."""
+    """LLM_PROVIDER=ollama (varsayılan, Llama 3.2) veya gemini. Anahtar yalnızca ortam değişkeninden okunur."""
+    if os.environ.get("LLM_PROVIDER", "ollama").lower() == "gemini":
+        if not (os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")):
+            raise RuntimeError("Gemini için GOOGLE_API_KEY ortam değişkenini tanımlayın.")
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        return ChatGoogleGenerativeAI(model=os.environ.get("LLM_MODEL", "gemini-2.0-flash"), temperature=0)
+
     from langchain_ollama import ChatOllama
 
     return ChatOllama(

@@ -1,4 +1,4 @@
-# bank-assist-agent
+﻿# bank-assist-agent
 
 Türkçe/İngilizce hesap ve işlem sorularını yanıtlayan, **güvenlik ve denetim odaklı** bir banka asistanı:
 LangGraph agent + FastMCP araç sunucusu + LLM'den bağımsız guardrail + JSONL denetim kaydı.
@@ -68,3 +68,4 @@ geçen yanıtlar engellenmez; reddetme cümleleri bozulmasın diye). MCP istemci
 > geliştirdim. Müşteri yetkilendirmesini prompt'a değil mimariye gömdüm (state'ten `customer_id` enjeksiyonu,
 > müşteriye filtrelenmiş salt-okunur SQL), TCKN/IBAN/Luhn doğrulamalı PII maskeleme ve çapraz-müşteri sızıntı
 > engelleme uyguladım; pytest ile birim ve uçtan uca testlerle doğruladım.
+
