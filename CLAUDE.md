@@ -37,7 +37,7 @@ Tüm Python komutları proje kökünden `-m` ile çalıştırılır (paketler `d
 
 ## Ortam değişkenleri
 
-`LLM_MODEL` (llama3.2), `OLLAMA_BASE_URL` (http://localhost:11434), `BANK_DB_PATH` (data/bank.db), `AUDIT_LOG_PATH` (audit/audit_events.jsonl).
+`LLM_PROVIDER` (ollama|gemini), `GOOGLE_API_KEY` (asla dosyaya yazma/commit etme), `LLM_MODEL` (llama3.2), `OLLAMA_BASE_URL` (http://localhost:11434), `BANK_DB_PATH` (data/bank.db), `AUDIT_LOG_PATH` (audit/audit_events.jsonl).
 
 ## Git
 
