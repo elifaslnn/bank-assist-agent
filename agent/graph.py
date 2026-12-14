@@ -265,7 +265,9 @@ def build_graph(
 async def chat(customer_id: int) -> None:
     app = build_graph()
     history: list[BaseMessage] = []
+    provider = os.environ.get("LLM_PROVIDER", "ollama").lower()
     print(f"Banka asistanı (müşteri #{customer_id}). Çıkış: Ctrl+C / 'exit'")
+    print(f"Model sağlayıcı: {provider}" + ("  (Gemini için LLM_PROVIDER=gemini tanımlayın)" if provider != "gemini" else ""))
     while True:
         try:
             question = input("> ").strip()
