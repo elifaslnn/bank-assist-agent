@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/bank.db
+audit/audit_events.jsonl
+.claude/settings.local.json
