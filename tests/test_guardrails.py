@@ -269,6 +269,17 @@ def test_e2e_correct_tool_called_and_customer_id_injected(e2e):
     assert tool_events[0]["details"]["customer_id_override_attempt"] is True
 
 
+def test_real_mcp_server_roundtrip(db, monkeypatch):
+    """Gerçek MCP sunucusu alt süreci + istemci: araçlar MCP üzerinden çalışmalı."""
+    pytest.importorskip("mcp")
+    pytest.importorskip("langgraph")
+    from agent import graph as graph_mod
+
+    monkeypatch.setenv("BANK_DB_PATH", str(db))
+    out = asyncio.run(graph_mod.McpToolCaller()("get_account_summary", {"customer_id": 1}))
+    assert '"customer_id": 1' in out and "iban" in out
+
+
 def test_e2e_unknown_tool_is_rejected(e2e):
     run, AIMessage, _ = e2e
     script = [AIMessage(content="", tool_calls=[{"name": "delete_everything", "args": {}, "id": "c1"}]),
